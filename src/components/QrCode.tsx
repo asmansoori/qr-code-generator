@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import './QrCode.css'
+import "./QrCode.css";
 
 export default function QrCode() {
   const [inputValue, setInputValue] = useState("");
@@ -22,7 +22,9 @@ export default function QrCode() {
   return (
     <>
       <h2>QR Code Generator</h2>
-      <div className="text-box">
+      
+      <div className="controls">
+        <div className="text-box">
         <input
           type="text"
           placeholder="Enter text to encode"
@@ -49,11 +51,17 @@ export default function QrCode() {
           value={size}
         />
       </div>
+      </div>
+
       <div className="output-box">
-        <a href={qrCode} download="QRCode">
-            {qrCode && <img src={qrCode}/>}
-          <button type="button">Download</button>
-        </a>
+        {qrCode && (
+          <>
+            <img src={qrCode} alt="QR Code" />
+            <a href={qrCode} download="QRCode">
+              <button type="button">Download</button>
+            </a>
+          </>
+        )}
       </div>
     </>
   );
