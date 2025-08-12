@@ -1,9 +1,10 @@
 import './App.css';
+import QrCode from './components/QrCode';
 
 function App() {
   return (
     <div className="App">
-     <h2>QR Code Generator</h2>
+      <QrCode />
     </div>
   );
 }
